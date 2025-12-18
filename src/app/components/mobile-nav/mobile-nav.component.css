@@ -1,0 +1,152 @@
+/* Mobile Navigation Container */
+.mobile-nav-container {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 50;
+}
+
+/* Navigation Items Container */
+.nav-items-container {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}
+
+/* Individual Navigation Item */
+.nav-item {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Translucent by default */
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(88, 166, 255, 0.5);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    color: var(--accent);
+    opacity: 0.7;
+}
+
+.dark .nav-item {
+    /* Translucent in dark mode */
+    background: rgba(22, 27, 34, 0.3);
+    border: 2px solid rgba(88, 166, 255, 0.5);
+    color: var(--accent);
+    opacity: 0.7;
+}
+
+.nav-item:hover {
+    /* Opaque on hover */
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid var(--accent);
+    opacity: 1;
+    transform: scale(1.15) !important;
+    box-shadow: 0 0 20px rgba(88, 166, 255, 0.6);
+}
+
+.dark .nav-item:hover {
+    /* Opaque on hover in dark mode */
+    background: rgba(22, 27, 34, 0.95);
+    border: 2px solid var(--accent);
+    opacity: 1;
+}
+
+.nav-item:active {
+    transform: scale(0.95) !important;
+}
+
+/* Navigation Label */
+.nav-label {
+    font-size: 0.625rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.nav-item:hover .nav-label {
+    opacity: 1;
+}
+
+/* Main Toggle Button */
+.main-toggle-button {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    /* Translucent by default */
+    background: var(--accent);
+    color: white;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    position: relative;
+    z-index: 10;
+    opacity: 0.85;
+}
+
+.main-toggle-button:hover {
+    /* Opaque on hover */
+    opacity: 1;
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(88, 166, 255, 0.4);
+}
+
+.main-toggle-button.active {
+    transform: rotate(180deg);
+    background: #ef4444;
+    opacity: 1;
+}
+
+.main-toggle-button:active {
+    transform: scale(0.95);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Responsive - Hide on desktop */
+@media (min-width: 768px) {
+    .mobile-nav-container {
+        display: none;
+    }
+}
+
+/* Adjust for very small screens */
+@media (max-width: 375px) {
+    .mobile-nav-container {
+        bottom: 1rem;
+        right: 1rem;
+    }
+
+    .nav-item {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    .main-toggle-button {
+        width: 3rem;
+        height: 3rem;
+    }
+}
